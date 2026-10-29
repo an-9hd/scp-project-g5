@@ -4,7 +4,7 @@ services:
     image: scp-lab:latest
     hostname: client-br
     cap_add: [NET_ADMIN]
-    command: sleep infinity
+    command: sh -c "ip route replace default via 10.7.2.1 && sleep infinity"
     volumes:
       - ../:/work
     networks:
@@ -15,7 +15,7 @@ services:
     image: scp-lab:latest
     hostname: gw-hq
     cap_add: [NET_ADMIN]
-    command: sleep infinity
+    command: sh -c "ip route del default; ip route replace 10.7.2.0/24 via 172.16.7.20 && sleep infinity"
     sysctls:
       net.ipv4.ip_forward: "1"
     volumes:
@@ -30,7 +30,7 @@ services:
     image: scp-lab:latest
     hostname: gw-branch
     cap_add: [NET_ADMIN]
-    command: sleep infinity
+    command: sh -c "ip route del default; ip route replace 10.7.1.0/24 via 172.16.7.10 && sleep infinity"
     sysctls:
       net.ipv4.ip_forward: "1"
     volumes:
@@ -45,7 +45,7 @@ services:
     image: scp-lab:latest
     hostname: web-hq
     cap_add: [NET_ADMIN]
-    command: sleep infinity
+    command: sh -c "ip route replace default via 10.7.1.1 && sleep infinity"
     volumes:
       - ../:/work
     networks:
@@ -56,7 +56,7 @@ services:
     image: scp-lab:latest
     hostname: kdc
     cap_add: [NET_ADMIN]
-    command: sleep infinity
+    command: sh -c "ip route replace default via 10.7.1.1 && sleep infinity"
     volumes:
       - ../:/work
     networks:
@@ -67,7 +67,7 @@ services:
     image: scp-lab:latest
     hostname: attacker
     cap_add: [NET_ADMIN]
-    command: sleep infinity
+    command: sh -c "ip route del default; sleep infinity"
     volumes:
       - ../:/work
     networks:
@@ -76,7 +76,6 @@ services:
 
 networks:
   wan:
-    internal: true
     driver_opts:
       com.docker.network.bridge.enable_ip_masquerade: "false"
     ipam:
@@ -85,7 +84,6 @@ networks:
           gateway: 172.16.7.254
 
   hq_lan:
-    internal: true
     driver_opts:
       com.docker.network.bridge.enable_ip_masquerade: "false"
     ipam:
@@ -94,7 +92,6 @@ networks:
           gateway: 10.7.1.254
 
   br_lan:
-    internal: true
     driver_opts:
       com.docker.network.bridge.enable_ip_masquerade: "false"
     ipam:
