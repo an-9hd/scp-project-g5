@@ -1,0 +1,103 @@
+name: scp-g07
+services:
+  client-br:
+    image: scp-lab:latest
+    hostname: client-br
+    cap_add: [NET_ADMIN]
+    command: sleep infinity
+    volumes:
+      - ../:/work
+    networks:
+      br_lan:
+        ipv4_address: 10.7.2.10
+
+  gw-hq:
+    image: scp-lab:latest
+    hostname: gw-hq
+    cap_add: [NET_ADMIN]
+    command: sleep infinity
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ../:/work
+    networks:
+      wan:
+        ipv4_address: 172.16.7.10
+      hq_lan:
+        ipv4_address: 10.7.1.1 
+
+  gw-branch:
+    image: scp-lab:latest
+    hostname: gw-branch
+    cap_add: [NET_ADMIN]
+    command: sleep infinity
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ../:/work
+    networks:
+      wan:
+        ipv4_address: 172.16.7.20
+      br_lan:
+        ipv4_address: 10.7.2.1
+
+  web-hq:
+    image: scp-lab:latest
+    hostname: web-hq
+    cap_add: [NET_ADMIN]
+    command: sleep infinity
+    volumes:
+      - ../:/work
+    networks:
+      hq_lan:
+        ipv4_address: 10.7.1.10
+
+  kdc:
+    image: scp-lab:latest
+    hostname: kdc
+    cap_add: [NET_ADMIN]
+    command: sleep infinity
+    volumes:
+      - ../:/work
+    networks:
+      hq_lan:
+        ipv4_address: 10.7.1.20
+
+  attacker:
+    image: scp-lab:latest
+    hostname: attacker
+    cap_add: [NET_ADMIN]
+    command: sleep infinity
+    volumes:
+      - ../:/work
+    networks:
+      wan:
+        ipv4_address: 172.16.7.66
+
+networks:
+  wan:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - subnet: 172.16.7.0/24
+          gateway: 172.16.7.254
+
+  hq_lan:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - subnet: 10.7.1.0/24
+          gateway: 10.7.1.254
+
+  br_lan:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - subnet: 10.7.2.0/24
+          gateway: 10.7.2.254                  
