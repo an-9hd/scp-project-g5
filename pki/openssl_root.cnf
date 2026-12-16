@@ -1,0 +1,41 @@
+[ ca ]
+default_ca = CA_root
+
+[ CA_root ]
+dir              = /work/pki/root
+database         = $dir/index.txt
+new_certs_dir    = $dir/newcerts
+serial           = $dir/serial
+private_key      = $dir/private/root.key
+certificate      = $dir/root.crt
+default_md       = sha384
+default_days     = 730
+default_crl_days = 365
+crlnumber = $dir/crlnumber
+policy           = policy_any
+unique_subject   = no
+
+[ policy_any ]
+organizationName = optional
+commonName       = supplied
+
+[ req ]
+distinguished_name = dn
+prompt             = no
+default_md         = sha384
+
+[ dn ]
+O  = ABU SCP
+CN = ABU SCP Root CA g05
+
+[ v3_root_ca ]
+basicConstraints     = critical, CA:TRUE, pathlen:1
+keyUsage             = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+
+[ v3_issuing_ca ]
+basicConstraints       = critical, CA:TRUE, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+crlDistributionPoints  = URI:http://pki.g05.scp.lab/crl/root.crl
