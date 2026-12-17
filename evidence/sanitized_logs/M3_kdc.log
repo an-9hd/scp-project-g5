@@ -1,0 +1,4 @@
+2026-12-17 11:54:47,991 kdc INFO KDC listening on 0.0.0.0:8800, 2 user(s), 1 service(s)
+2026-12-17 11:55:28,432 kdc INFO AS-REQ OK principal=staff01
+2026-12-17 11:55:28,439 kdc INFO TGS-REQ OK principal=staff01 service=svc-web-hq
+2026-12-17 11:55:45,268 kdc WARNING request from 10.5.2.10 REFUSED: decryption/authentication failed
