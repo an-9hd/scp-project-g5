@@ -13,6 +13,8 @@ case "$PROFILE" in
   client)  EXT=v3_client; DAYS=365 ;;
   *) echo "unknown profile: $PROFILE"; exit 1 ;;
 esac
+DAYS=397
+if [ "$PROFILE" = "client" ]; then DAYS=365; fi
 
 mkdir -p "certs/$NAME"
 openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out "certs/$NAME/$NAME.key"
