@@ -1,6 +1,7 @@
 #!/bin/bash
 # Usage: bash revoke.sh <name>
 set -euo pipefail
+export SAN="${SAN:-DNS:unused}"
 cd "$(dirname "$0")"
 NAME=${1:?name}
 

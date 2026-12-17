@@ -25,8 +25,8 @@ prompt             = no
 default_md         = sha384
 
 [ dn ]
-O  = ABU SCP
-CN = ABU SCP Root CA g05
+O  = AABU SCP
+CN = AABU SCP Root CA g05
 
 [ v3_root_ca ]
 basicConstraints     = critical, CA:TRUE, pathlen:1

@@ -23,7 +23,7 @@ openssl req -new -x509 -key root/private/root.key -passin env:ROOT_PASS -config 
 # Issuing CA, signed by the Root
 openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out issuing/private/issuing.key
 chmod 600 issuing/private/issuing.key
-openssl req -new -key issuing/private/issuing.key -subj "/O=ABU SCP/CN=ABU SCP Issuing CA g05" -out issuing/csr/issuing.csr
+openssl req -new -key issuing/private/issuing.key -subj "/O=AABU SCP/CN=AABU SCP Issuing CA g05" -out issuing/csr/issuing.csr
 openssl ca -config openssl_root.cnf -passin env:ROOT_PASS -extensions v3_issuing_ca -days 730 -notext -batch \
   -in issuing/csr/issuing.csr -out issuing/issuing.crt
 openssl ca -config openssl_root.cnf -passin env:ROOT_PASS -gencrl -out crl/root.crl
