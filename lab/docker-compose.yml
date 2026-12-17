@@ -3,6 +3,7 @@ services:
   client-br:
     image: scp-lab:latest
     hostname: client-br
+    extra_hosts: ["portal.g05.scp.lab:10.5.1.10", "pki.g05.scp.lab:10.5.1.10"]
     cap_add: [NET_ADMIN]
     command: sh -c "ip route replace default via 10.5.2.1 && sleep infinity"
     volumes:
@@ -15,7 +16,7 @@ services:
     image: scp-lab:latest
     hostname: gw-hq
     cap_add: [NET_ADMIN]
-    command: sh -c "ip route del default; ip route replace 10.5.2.0/24 via 172.16.5.20 && sleep infinity"
+    command: sh -c "ip route del default; ip route replace 10.5.2.0/24 via 172.16.5.20; bash /work/ipsec/hardening/gw_firewall.sh hq; bash /work/ipsec/start_ipsec.sh; exec sleep infinity"
     sysctls:
       net.ipv4.ip_forward: "1"
     volumes:
@@ -30,7 +31,7 @@ services:
     image: scp-lab:latest
     hostname: gw-branch
     cap_add: [NET_ADMIN]
-    command: sh -c "ip route del default; ip route replace 10.5.1.0/24 via 172.16.5.10 && sleep infinity"
+    command: sh -c "ip route del default; ip route replace 10.5.1.0/24 via 172.16.5.10; bash /work/ipsec/hardening/gw_firewall.sh branch; bash /work/ipsec/start_ipsec.sh; exec sleep infinity"
     sysctls:
       net.ipv4.ip_forward: "1"
     volumes:
@@ -45,7 +46,7 @@ services:
     image: scp-lab:latest
     hostname: web-hq
     cap_add: [NET_ADMIN]
-    command: sh -c "ip route replace default via 10.5.1.1 && sleep infinity"
+    command: sh -c "ip route replace default via 10.5.1.1; bash /work/tls/start_portal.sh; exec sleep infinity"
     volumes:
       - ../:/work
     networks:
