@@ -11,9 +11,13 @@ certificate      = $dir/root.crt
 default_md       = sha384
 default_days     = 730
 default_crl_days = 365
-crlnumber = $dir/crlnumber
+crlnumber        = $dir/crlnumber
+crl_extensions   = crl_ext
 policy           = policy_any
 unique_subject   = no
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always
 
 [ policy_any ]
 organizationName = optional
