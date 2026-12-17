@@ -1,0 +1,69 @@
+=== SCP Group 05: Full Test Run ===
+Thu Dec 17 17:32:03 UTC 2026
+
+--- 1. Crypto Tool Unit Tests ---
+test_case_1 (test_crypto.TestRFC4231.test_case_1) ... ok
+test_case_2 (test_crypto.TestRFC4231.test_case_2) ... ok
+test_case_3 (test_crypto.TestRFC4231.test_case_3) ... ok
+test_ed25519_vector_1 (test_crypto.TestRFC8032.test_ed25519_vector_1) ... ok
+test_aead_tamper (test_crypto.TestTamper.test_aead_tamper) ... ok
+test_mac_tamper (test_crypto.TestTamper.test_mac_tamper) ... ok
+test_signature_tamper (test_crypto.TestTamper.test_signature_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK
+
+--- 2. Kerberos Protocol Tests ---
+test_every_login_gets_a_new_session_key (__main__.KerberosTests.test_every_login_gets_a_new_session_key) ... ok
+test_expired_tgt_refused (__main__.KerberosTests.test_expired_tgt_refused) ... request from 127.0.0.1 REFUSED: ticket expired or not yet valid
+ok
+test_fake_service_detected (__main__.KerberosTests.test_fake_service_detected)
+A rogue service cannot open the ticket, so it cannot answer correctly. ... ok
+test_replay_ap_req_rejected (__main__.KerberosTests.test_replay_ap_req_rejected) ... request from 127.0.0.1 REFUSED: connection closed
+request from 127.0.0.1 REFUSED: AP-REQ replay detected for 'staff01'
+ok
+test_replay_as_req_rejected (__main__.KerberosTests.test_replay_as_req_rejected) ... request from 127.0.0.1 REFUSED: AS-REQ: replay detected for 'staff01'
+ok
+test_replay_tgs_req_rejected (__main__.KerberosTests.test_replay_tgs_req_rejected) ... request from 127.0.0.1 REFUSED: TGS-REQ: replay detected for 'staff01'
+ok
+test_stale_authenticator_refused_by_kdc_and_service (__main__.KerberosTests.test_stale_authenticator_refused_by_kdc_and_service) ... request from 127.0.0.1 REFUSED: timestamp outside the freshness window
+request from 127.0.0.1 REFUSED: timestamp outside the freshness window
+ok
+test_stolen_tgt_without_session_key_is_useless (__main__.KerberosTests.test_stolen_tgt_without_session_key_is_useless) ... request from 127.0.0.1 REFUSED: decryption/authentication failed
+ok
+test_stolen_ticket_without_session_key_is_useless (__main__.KerberosTests.test_stolen_ticket_without_session_key_is_useless)
+The attacker has the service ticket but not K_c,s, so it cannot build the authenticator. ... request from 127.0.0.1 REFUSED: decryption/authentication failed
+ok
+test_t11_errors_reveal_nothing (__main__.KerberosTests.test_t11_errors_reveal_nothing)
+Unknown user, wrong password, stale time, replay: the network sees ONE error. ... request from 127.0.0.1 REFUSED: decryption/authentication failed
+request from 127.0.0.1 REFUSED: AS-REQ: unknown principal 'nobody'
+request from 127.0.0.1 REFUSED: timestamp outside the freshness window
+ok
+test_t11_valid_login_and_mutual_auth (__main__.KerberosTests.test_t11_valid_login_and_mutual_auth) ... ok
+test_t11_wrong_password_refused (__main__.KerberosTests.test_t11_wrong_password_refused) ... request from 127.0.0.1 REFUSED: decryption/authentication failed
+ok
+test_tampered_tgt_refused (__main__.KerberosTests.test_tampered_tgt_refused) ... request from 127.0.0.1 REFUSED: decryption/authentication failed
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.062s
+
+OK
+
+--- 3. TLS / Portal Tests ---
+Thu Dec 17 17:32:10 UTC 2026
+== HTTP redirect
+== no cert
+== public page
+== staff01
+== staff03
+== CRL download
+Could not read CRL from <stdin>
+Unable to load CRL
+
+--- 4. testssl.sh Scan (from web-hq) ---
+NOTE: run testssl.sh inside web-hq container separately if needed.
+
+=== ALL TESTS COMPLETED ===
