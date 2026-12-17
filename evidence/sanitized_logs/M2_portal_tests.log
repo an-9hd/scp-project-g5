@@ -1,0 +1,57 @@
+Thu Dec 17 07:34:56 UTC 2026
+== HTTP redirect
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 07:34:56 GMT
+Content-Type: text/html
+Content-Length: 178
+Connection: keep-alive
+Location: https://portal.g05.scp.lab/
+
+== public page
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 07:34:56 GMT
+Content-Type: text/html
+Content-Length: 34
+Last-Modified: Thu, 17 Dec 2026 07:25:00 GMT
+Connection: keep-alive
+ETag: "6b238e4c-22"
+Strict-Transport-Security: max-age=31536000
+Accept-Ranges: bytes
+
+<h1>AABU Campus Portal - g05</h1>
+== no cert
+HTTP/1.1 403 Forbidden
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 07:34:56 GMT
+Content-Type: text/html
+Content-Length: 23
+Connection: keep-alive
+ETag: "6b238e4c-17"
+Strict-Transport-Security: max-age=31536000
+
+<h1>Access denied</h1>
+== staff01
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 07:34:56 GMT
+Content-Type: text/plain
+Content-Length: 52
+Connection: keep-alive
+Strict-Transport-Security: max-age=31536000
+
+Staff area. Authenticated as: CN=staff01,O=AABU SCP
+== staff03
+HTTP/1.1 403 Forbidden
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 07:34:56 GMT
+Content-Type: text/html
+Content-Length: 23
+Connection: close
+ETag: "6b238e4c-17"
+Strict-Transport-Security: max-age=31536000
+
+<h1>Access denied</h1>
+== CRL download
+nextUpdate=Jan 16 07:14:56 2027 GMT
