@@ -1,0 +1,20 @@
+11[CFG]   using trusted ca certificate "O=AABU SCP, CN=AABU SCP Root CA g05"
+11[CFG]   reached self-signed root ca with a path length of 1
+11[CFG] checking certificate status of "O=AABU SCP, CN=gw-branch"
+11[CFG]   using trusted certificate "O=AABU SCP, CN=AABU SCP Issuing CA g05"
+11[CFG]   using trusted ca certificate "O=AABU SCP, CN=AABU SCP Root CA g05"
+11[CFG]   reached self-signed root ca with a path length of 0
+11[CFG]   crl correctly signed by "O=AABU SCP, CN=AABU SCP Issuing CA g05"
+11[CFG]   crl is valid: until Jan 16 07:14:56 2027
+11[CFG]   using cached crl
+11[CFG] certificate status is good
+11[CFG] checking certificate status of "O=AABU SCP, CN=AABU SCP Issuing CA g05"
+11[CFG]   using trusted certificate "O=AABU SCP, CN=AABU SCP Root CA g05"
+11[CFG]   crl correctly signed by "O=AABU SCP, CN=AABU SCP Root CA g05"
+11[CFG]   crl is valid: until Dec 17 08:11:21 2027
+11[CFG]   using cached crl
+11[CFG] certificate status is good
+11[IKE] signature validation failed, looking for another key
+11[IKE] peer supports MOBIKE
+11[ENC] generating IKE_AUTH response 1 [ N(AUTH_FAILED) ]
+11[NET] sending packet: from 172.16.5.10[4500] to 172.16.5.20[4500] (65 bytes)

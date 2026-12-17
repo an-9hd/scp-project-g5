@@ -1,0 +1,10 @@
+Thu Dec 17 11:10:15 UTC 2026
+08[IKE] received end entity cert "O=AABU SCP, CN=gw-branch"
+01[IKE] received end entity cert "O=AABU SCP, CN=gw-branch"
+11[IKE] received end entity cert "O=AABU SCP, CN=staff01"
+11[IKE] signature validation failed, looking for another key
+11[ENC] generating IKE_AUTH response 1 [ N(AUTH_FAILED) ]
+01[IKE] received end entity cert "O=AABU SCP, CN=gw-branch"
+01[IKE] signature validation failed, looking for another key
+01[ENC] generating IKE_AUTH response 1 [ N(AUTH_FAILED) ]
+14[IKE] received end entity cert "O=AABU SCP, CN=gw-branch"
